@@ -82,37 +82,34 @@ export function CardConfigPanel() {
         </div>
 
         {/* Vaulting Configuration */}
-        <Card>
-          <CardHeader className="p-3 pb-2">
-            <CardTitle className="text-sm flex items-center gap-2">
-              <Vault className="w-4 h-4" />
-              Vaulting
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-3 pt-0">
-            <RadioGroup
-              value={vaultingMode}
-              onValueChange={(v) => setVaultingMode(v as "active" | "passive")}
-            >
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="active" id="vault-active" />
-                <Label htmlFor="vault-active" className="text-sm font-normal">
-                  Active Vaulting
-                </Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="passive" id="vault-passive" />
-                <Label htmlFor="vault-passive" className="text-sm font-normal">
-                  Passive Vaulting
-                </Label>
-              </div>
-            </RadioGroup>
-            <p className="text-xs text-muted-foreground mt-2">
-              {vaultingMode === "active"
-                ? "Card will be saved to vault automatically"
-                : "User must opt-in to save card"}
-            </p>
-          </CardContent>
+        <Card className="p-3">
+          <div className="flex items-center gap-2 mb-2">
+            <Vault className="w-4 h-4" />
+            <span className="text-sm font-bold">Vaulting</span>
+          </div>
+          <RadioGroup
+            value={vaultingMode}
+            onValueChange={(v) => setVaultingMode(v as "active" | "passive")}
+            className="gap-1.5"
+          >
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="active" id="vault-active" />
+              <Label htmlFor="vault-active" className="text-sm font-normal">
+                Active Vaulting
+              </Label>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="passive" id="vault-passive" />
+              <Label htmlFor="vault-passive" className="text-sm font-normal">
+                Passive Vaulting
+              </Label>
+            </div>
+          </RadioGroup>
+          <p className="text-xs text-muted-foreground mt-1.5">
+            {vaultingMode === "active"
+              ? "Card will be saved to vault automatically"
+              : "User must opt-in to save card"}
+          </p>
         </Card>
 
         {/* User Type Configuration */}
