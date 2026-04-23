@@ -68,18 +68,18 @@ export function AppearanceConfigPanel() {
 
   return (
     <ScrollArea className="h-full">
-      <div className="p-4 space-y-4">
+      <div className="p-3 space-y-3">
         {/* Panel Header */}
-        <div className="flex items-center justify-between pb-2">
+        <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Settings2 className="w-5 h-5 text-muted-foreground" />
-            <h2 className="font-semibold">Drop-in UI Customizer</h2>
+            <Settings2 className="w-4 h-4 text-muted-foreground" />
+            <h2 className="text-sm font-semibold">Drop-in UI Customizer</h2>
           </div>
           <Button
             variant="ghost"
             size="sm"
             onClick={resetAppearance}
-            className="h-8 text-xs"
+            className="h-7 text-xs"
           >
             <RefreshCw className="w-3 h-3 mr-1" />
             Reset
@@ -88,13 +88,13 @@ export function AppearanceConfigPanel() {
 
         {/* Primary Color */}
         <Card>
-          <CardHeader className="pb-2 pt-4 px-4">
+          <CardHeader className="p-3 pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <Palette className="w-4 h-4" />
               Primary Color
             </CardTitle>
           </CardHeader>
-          <CardContent className="px-4 pb-4 space-y-3">
+          <CardContent className="p-3 pt-0 space-y-3">
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="primary-color">Hex Value</FieldLabel>
@@ -151,13 +151,13 @@ export function AppearanceConfigPanel() {
 
         {/* Border Radius */}
         <Card>
-          <CardHeader className="pb-2 pt-4 px-4">
+          <CardHeader className="p-3 pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <Square className="w-4 h-4" />
               Border Radius
             </CardTitle>
           </CardHeader>
-          <CardContent className="px-4 pb-4 space-y-3">
+          <CardContent className="p-3 pt-0 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">Radius</span>
               <span className="text-sm font-medium">
@@ -198,13 +198,13 @@ export function AppearanceConfigPanel() {
 
         {/* Font Family */}
         <Card>
-          <CardHeader className="pb-2 pt-4 px-4">
+          <CardHeader className="p-3 pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <Type className="w-4 h-4" />
               Font Family
             </CardTitle>
           </CardHeader>
-          <CardContent className="px-4 pb-4 space-y-3">
+          <CardContent className="p-3 pt-0 space-y-3">
             <Select
               value={appearance.fontFamily}
               onValueChange={(value) => setAppearance({ fontFamily: value })}
@@ -236,7 +236,7 @@ export function AppearanceConfigPanel() {
 
         {/* Live Preview Summary */}
         <Card className="bg-muted/50">
-          <CardContent className="px-4 py-3">
+          <CardContent className="p-3">
             <p className="text-xs font-medium mb-2">Current Configuration</p>
             <div className="text-xs text-muted-foreground space-y-1">
               <p>

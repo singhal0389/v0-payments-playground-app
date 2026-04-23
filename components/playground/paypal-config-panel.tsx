@@ -67,22 +67,22 @@ export function PayPalConfigPanel() {
 
   return (
     <ScrollArea className="h-full">
-      <div className="p-4 space-y-4">
+      <div className="p-3 space-y-3">
         {/* Panel Header */}
-        <div className="flex items-center gap-2 pb-2">
-          <Settings2 className="w-5 h-5 text-muted-foreground" />
-          <h2 className="font-semibold">Configuration</h2>
+        <div className="flex items-center gap-2">
+          <Settings2 className="w-4 h-4 text-muted-foreground" />
+          <h2 className="text-sm font-semibold">Configuration</h2>
         </div>
 
         {/* User Type Configuration */}
         <Card>
-          <CardHeader className="pb-2 pt-4 px-4">
+          <CardHeader className="p-3 pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <User className="w-4 h-4" />
               User Type
             </CardTitle>
           </CardHeader>
-          <CardContent className="px-4 pb-4">
+          <CardContent className="p-3 pt-0">
             <RadioGroup
               value={userType}
               onValueChange={(v) => setUserType(v as "guest" | "registered")}
@@ -105,13 +105,13 @@ export function PayPalConfigPanel() {
 
         {/* PayPal Intent Configuration */}
         <Card>
-          <CardHeader className="pb-2 pt-4 px-4">
+          <CardHeader className="p-3 pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <CircleDollarSign className="w-4 h-4" />
               PayPal Intent
             </CardTitle>
           </CardHeader>
-          <CardContent className="px-4 pb-4">
+          <CardContent className="p-3 pt-0">
             <RadioGroup
               value={paypalIntent}
               onValueChange={(v) =>
@@ -141,13 +141,13 @@ export function PayPalConfigPanel() {
 
         {/* Capture Configuration */}
         <Card>
-          <CardHeader className="pb-2 pt-4 px-4">
+          <CardHeader className="p-3 pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <Zap className="w-4 h-4" />
               Capture Config
             </CardTitle>
           </CardHeader>
-          <CardContent className="px-4 pb-4 space-y-4">
+          <CardContent className="p-3 pt-0 space-y-3">
             {/* Capture Toggle */}
             <div className="flex items-center justify-between">
               <Label htmlFor="paypal-capture-enabled" className="text-sm">
@@ -290,7 +290,7 @@ export function PayPalConfigPanel() {
 
         {/* PayPal Info */}
         <Card className="bg-blue-50 border-blue-200">
-          <CardContent className="px-4 py-3">
+          <CardContent className="p-3">
             <p className="text-xs text-blue-800">
               <strong>Note:</strong> PayPal sandbox mode is enabled. Transactions
               will not be processed through the live PayPal network.

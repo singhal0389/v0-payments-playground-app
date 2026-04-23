@@ -74,22 +74,22 @@ export function CardConfigPanel() {
 
   return (
     <ScrollArea className="h-full">
-      <div className="p-4 space-y-4">
+      <div className="p-3 space-y-3">
         {/* Panel Header */}
-        <div className="flex items-center gap-2 pb-2">
-          <Settings2 className="w-5 h-5 text-muted-foreground" />
-          <h2 className="font-semibold">Configuration</h2>
+        <div className="flex items-center gap-2">
+          <Settings2 className="w-4 h-4 text-muted-foreground" />
+          <h2 className="text-sm font-semibold">Configuration</h2>
         </div>
 
         {/* Vaulting Configuration */}
         <Card>
-          <CardHeader className="pb-2 pt-4 px-4">
+          <CardHeader className="p-3 pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <Vault className="w-4 h-4" />
               Vaulting
             </CardTitle>
           </CardHeader>
-          <CardContent className="px-4 pb-4">
+          <CardContent className="p-3 pt-0">
             <RadioGroup
               value={vaultingMode}
               onValueChange={(v) => setVaultingMode(v as "active" | "passive")}
@@ -117,13 +117,13 @@ export function CardConfigPanel() {
 
         {/* User Type Configuration */}
         <Card>
-          <CardHeader className="pb-2 pt-4 px-4">
+          <CardHeader className="p-3 pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <User className="w-4 h-4" />
               User Type
             </CardTitle>
           </CardHeader>
-          <CardContent className="px-4 pb-4">
+          <CardContent className="p-3 pt-0">
             <RadioGroup
               value={userType}
               onValueChange={(v) => setUserType(v as "guest" | "registered")}
@@ -146,13 +146,13 @@ export function CardConfigPanel() {
 
         {/* Capture Configuration */}
         <Card>
-          <CardHeader className="pb-2 pt-4 px-4">
+          <CardHeader className="p-3 pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <Zap className="w-4 h-4" />
               Capture Config
             </CardTitle>
           </CardHeader>
-          <CardContent className="px-4 pb-4 space-y-4">
+          <CardContent className="p-3 pt-0 space-y-3">
             {/* Capture Toggle */}
             <div className="flex items-center justify-between">
               <Label htmlFor="capture-enabled" className="text-sm">
@@ -295,13 +295,13 @@ export function CardConfigPanel() {
 
         {/* Simulation Buttons */}
         <Card>
-          <CardHeader className="pb-2 pt-4 px-4">
+          <CardHeader className="p-3 pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <CreditCard className="w-4 h-4" />
               Card Simulation
             </CardTitle>
           </CardHeader>
-          <CardContent className="px-4 pb-4 space-y-2">
+          <CardContent className="p-3 pt-0 space-y-2">
             <Button
               variant="outline"
               size="sm"
