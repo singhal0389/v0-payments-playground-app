@@ -17,9 +17,18 @@ export default function CardCheckoutPage() {
   return (
     <PlaygroundLayout rightPanel={<CardConfigPanel />}>
       <MainContentWrapper>
-        <OrderSummary />
-        <ShippingInfo />
-        <CardPaymentForm />
+        {/* Two-column layout: Shipping & Payment on left, Order Summary on right */}
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          {/* Left Column - Shipping Info & Card Payment stacked */}
+          <div className="lg:col-span-3 space-y-4">
+            <ShippingInfo />
+            <CardPaymentForm />
+          </div>
+          {/* Right Column - Order Summary */}
+          <div className="lg:col-span-2">
+            <OrderSummary />
+          </div>
+        </div>
       </MainContentWrapper>
     </PlaygroundLayout>
   );

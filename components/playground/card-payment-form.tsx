@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { CreditCard, Lock } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { FieldGroup, Field, FieldLabel } from "@/components/ui/field";
 
@@ -23,6 +24,8 @@ export function CardPaymentForm() {
     vaultingMode,
     userType,
     captureConfig,
+    saveForFuture,
+    setSaveForFuture,
   } = useConfig();
 
   // Handle form submission - show toast with payload details
@@ -40,6 +43,7 @@ export function CardPaymentForm() {
       configuration: {
         vaulting: vaultingMode,
         userType: userType,
+        saveForFuture: userType === "registered" ? saveForFuture : false,
         autoCapture: captureConfig.autoCapture,
         captureType: captureConfig.captureType,
         numberOfCaptures: captureConfig.numberOfCaptures,
@@ -155,6 +159,23 @@ export function CardPaymentForm() {
                 />
               </Field>
             </div>
+
+            {/* Save for Future Use - Only visible for Registered users */}
+            {userType === "registered" && (
+              <div className="flex items-center gap-2 pt-2">
+                <Checkbox
+                  id="saveForFuture"
+                  checked={saveForFuture}
+                  onCheckedChange={(checked) => setSaveForFuture(checked === true)}
+                />
+                <label
+                  htmlFor="saveForFuture"
+                  className="text-sm font-medium leading-none cursor-pointer peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                >
+                  Save card for future purchases
+                </label>
+              </div>
+            )}
           </FieldGroup>
 
           {/* Submit Button */}

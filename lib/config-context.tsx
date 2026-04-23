@@ -51,6 +51,7 @@ export interface ConfigState {
   userType: UserType;
   captureConfig: CaptureConfig;
   cardFormData: CardFormData;
+  saveForFuture: boolean;
   
   // PayPal config
   paypalIntent: PayPalIntent;
@@ -66,6 +67,7 @@ interface ConfigActions {
   setUserType: (type: UserType) => void;
   setCaptureConfig: (config: Partial<CaptureConfig>) => void;
   setCardFormData: (data: Partial<CardFormData>) => void;
+  setSaveForFuture: (save: boolean) => void;
   setPayPalIntent: (intent: PayPalIntent) => void;
   setAppearance: (config: Partial<AppearanceConfig>) => void;
   simulateVaultedCard: () => void;
@@ -103,6 +105,7 @@ const defaultConfigState: ConfigState = {
   userType: "guest",
   captureConfig: defaultCaptureConfig,
   cardFormData: defaultCardFormData,
+  saveForFuture: false,
   paypalIntent: "review_at_merchant",
   appearance: defaultAppearance,
 };
@@ -117,6 +120,7 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
   const [userType, setUserType] = useState<UserType>("guest");
   const [captureConfig, setCaptureConfigState] = useState<CaptureConfig>(defaultCaptureConfig);
   const [cardFormData, setCardFormDataState] = useState<CardFormData>(defaultCardFormData);
+  const [saveForFuture, setSaveForFuture] = useState<boolean>(false);
   const [paypalIntent, setPayPalIntent] = useState<PayPalIntent>("review_at_merchant");
   const [appearance, setAppearanceState] = useState<AppearanceConfig>(defaultAppearance);
 
@@ -167,6 +171,7 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
     userType,
     captureConfig,
     cardFormData,
+    saveForFuture,
     paypalIntent,
     appearance,
     
@@ -176,6 +181,7 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
     setUserType,
     setCaptureConfig,
     setCardFormData,
+    setSaveForFuture,
     setPayPalIntent,
     setAppearance,
     simulateVaultedCard,
