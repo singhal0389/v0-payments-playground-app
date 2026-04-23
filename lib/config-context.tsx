@@ -33,12 +33,18 @@ export interface CardFormData {
   cardholderName: string;
 }
 
+// Capture line item for manual capture
+export interface CaptureLineItem {
+  id: string;
+  reference: string;
+  amount: number;
+}
+
 // Capture configuration
 export interface CaptureConfig {
-  autoCapture: boolean;
+  captureEnabled: boolean;
   captureType: CaptureType;
-  numberOfCaptures: number;
-  amountPerCapture: number;
+  lineItems: CaptureLineItem[];
 }
 
 // Main configuration state
@@ -80,10 +86,9 @@ interface ConfigContextType extends ConfigState, ConfigActions {}
 
 // Default values
 const defaultCaptureConfig: CaptureConfig = {
-  autoCapture: true,
+  captureEnabled: true,
   captureType: "sale",
-  numberOfCaptures: 1,
-  amountPerCapture: 100,
+  lineItems: [],
 };
 
 const defaultCardFormData: CardFormData = {

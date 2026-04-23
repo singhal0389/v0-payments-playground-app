@@ -1,71 +1,26 @@
 "use client";
 
 import { useConfig } from "@/lib/config-context";
-import { mockOrderSummary } from "@/lib/mock-data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 import { CreditCard, Lock } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
-import { toast } from "sonner";
 import { FieldGroup, Field, FieldLabel } from "@/components/ui/field";
 
 /**
  * Card Payment Form Component
  * Renders the card payment form with fields connected to global config state
- * Submitting triggers a toast notification with the current config payload
+ * Submit button is rendered in the OrderSummary component
  */
 
 export function CardPaymentForm() {
   const {
     cardFormData,
     setCardFormData,
-    vaultingMode,
     userType,
-    captureConfig,
     saveForFuture,
     setSaveForFuture,
   } = useConfig();
-
-  // Handle form submission - show toast with payload details
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    // Build the payload summary
-    const payload = {
-      card: {
-        number: cardFormData.cardNumber.replace(/\s/g, ""),
-        expiry: cardFormData.expiryDate,
-        cvv: "***", // Masked for security
-        name: cardFormData.cardholderName,
-      },
-      configuration: {
-        vaulting: vaultingMode,
-        userType: userType,
-        saveForFuture: userType === "registered" ? saveForFuture : false,
-        autoCapture: captureConfig.autoCapture,
-        captureType: captureConfig.captureType,
-        numberOfCaptures: captureConfig.numberOfCaptures,
-        amountPerCapture: captureConfig.amountPerCapture,
-      },
-      order: {
-        id: mockOrderSummary.orderId,
-        total: mockOrderSummary.total,
-        currency: mockOrderSummary.currency,
-      },
-    };
-
-    // Show toast notification with payload
-    toast.success("Payment Submitted", {
-      description: (
-        <pre className="mt-2 w-full rounded-md bg-muted p-2 text-xs overflow-auto max-h-64">
-          {JSON.stringify(payload, null, 2)}
-        </pre>
-      ),
-      duration: 8000,
-    });
-  };
 
   // Format card number with spaces
   const formatCardNumber = (value: string) => {
@@ -94,7 +49,7 @@ export function CardPaymentForm() {
         </p>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-4">
           <FieldGroup>
             {/* Cardholder Name */}
             <Field>
@@ -178,18 +133,12 @@ export function CardPaymentForm() {
             )}
           </FieldGroup>
 
-          {/* Submit Button */}
-          <Button type="submit" className="w-full" size="lg">
-            <Lock className="w-4 h-4 mr-2" />
-            Submit Payment - ${mockOrderSummary.total.toFixed(2)}
-          </Button>
-
           {/* Security Notice */}
-          <p className="text-xs text-muted-foreground text-center flex items-center justify-center gap-1">
+          <p className="text-xs text-muted-foreground text-center flex items-center justify-center gap-1 pt-2">
             <Lock className="w-3 h-3" />
             Secured with 256-bit encryption
           </p>
-        </form>
+        </div>
       </CardContent>
     </Card>
   );

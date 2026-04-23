@@ -4,13 +4,19 @@ import { mockOrderSummary } from "@/lib/mock-data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Package } from "lucide-react";
+import { ReactNode } from "react";
 
 /**
  * Order Summary Component
  * Displays the mock order details including items, quantities, and totals
+ * Accepts an optional actionButton prop to render below the total
  */
 
-export function OrderSummary() {
+interface OrderSummaryProps {
+  actionButton?: ReactNode;
+}
+
+export function OrderSummary({ actionButton }: OrderSummaryProps) {
   const order = mockOrderSummary;
 
   return (
@@ -69,6 +75,14 @@ export function OrderSummary() {
             ${order.total.toFixed(2)} {order.currency}
           </span>
         </div>
+
+        {/* Optional Action Button */}
+        {actionButton && (
+          <>
+            <Separator />
+            {actionButton}
+          </>
+        )}
       </CardContent>
     </Card>
   );
